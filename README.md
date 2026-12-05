@@ -9,7 +9,7 @@ It is based on the [Isabelle/HOL](https://isabelle.in.tum.de) theorem prover.
   * To re-check the proofs: Working installation of [Isabelle/HOL](https://isabelle.in.tum.de) 
     with the [Archive of Formal Proofs](https://www.isa-afp.org) installed 
     as as described on [https://www.isa-afp.org/using.shtml](https://www.isa-afp.org/using.shtml). 
-    We require version = Isabelle-2024, together with the matching AFP release (afp-2024).
+    We require version = Isabelle-2025, together with the matching AFP release (afp-2025).
 
 ## Compiling and running benchmarks
   To compile and run the benchmarks
@@ -24,6 +24,6 @@ It is based on the [Isabelle/HOL](https://isabelle.in.tum.de) theorem prover.
       cd thys 
       isabelle build -D.
       
-  Here, <code>isabelle</code> must refer to <code>/your/path/to/Isabelle2024/bin/isabelle</code> from your Isabelle installation.
+  Here, <code>isabelle</code> must refer to <code>/your/path/to/Isabelle2025/bin/isabelle</code> from your Isabelle installation.
   This will invoke Isabelle to check all proofs and re-generate the exported code.
 
