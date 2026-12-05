@@ -63,7 +63,7 @@ subsection \<open>introsort_aux4 -- using heapsort and partitioner\<close>
 
 definition "introsort_aux4d xs hml l h \<equiv>
   doN {
-    loghml \<leftarrow> mop_call (SPECT [Discrete.log hml \<mapsto> log2_iter_cost hml]);
+    loghml \<leftarrow> mop_call (SPECT [floor_log hml \<mapsto> log2_iter_cost hml]);
     d \<leftarrow> SPECc2 ''mul'' (*) loghml 2;
     introsort_aux4 xs l h d
   }"
@@ -118,24 +118,24 @@ paragraph \<open>Upper bound cost for heap sort\<close>
 
 text \<open>rules to upperbound hs\<close>
 lemma 
-  assumes "1 \<le> Discrete.log (h - l)" "1 \<le> h - l"
+  assumes "1 \<le> floor_log (h - l)" "1 \<le> h - l"
   shows 
-    hsub_aux1: "x \<le> y \<Longrightarrow> (h - l) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux3: "x \<le> y \<Longrightarrow> (h - (1+l)) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux4: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * (h - (1+l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux2: "x \<le> y \<Longrightarrow> p * (h - l) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux5: "x \<le> y \<Longrightarrow> (Discrete.log (h - l) * (h - (1+l))) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux6: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * (Discrete.log (h - l) * (h - (1+l))) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux13: "x \<le> y \<Longrightarrow> ((h - l) * Discrete.log (h - l)) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux14: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ((h - l) * Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux15: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> (h - l) * (p *  Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux7: "x \<le> y \<Longrightarrow> ((h - (1+l)) * Discrete.log (h - l)) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux8: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ((h - (1+l)) * Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux9: "x \<le> y \<Longrightarrow> (Discrete.log (h - l)) + x \<le> (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux10: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ( Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux11: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow>(h - (1+l)) * ( p * Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux12: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow>(h - l) * ( p * Discrete.log (h - l)) + x \<le> p * (h - l) * Discrete.log (h - l) + y"
-  and  hsub_aux_end: "x \<le> y \<Longrightarrow> q>0 \<Longrightarrow> q + x \<le> q * (h - l) * Discrete.log (h - l) + y"
+    hsub_aux1: "x \<le> y \<Longrightarrow> (h - l) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux3: "x \<le> y \<Longrightarrow> (h - (1+l)) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux4: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * (h - (1+l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux2: "x \<le> y \<Longrightarrow> p * (h - l) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux5: "x \<le> y \<Longrightarrow> (floor_log (h - l) * (h - (1+l))) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux6: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * (floor_log (h - l) * (h - (1+l))) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux13: "x \<le> y \<Longrightarrow> ((h - l) * floor_log (h - l)) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux14: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ((h - l) * floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux15: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> (h - l) * (p *  floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux7: "x \<le> y \<Longrightarrow> ((h - (1+l)) * floor_log (h - l)) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux8: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ((h - (1+l)) * floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux9: "x \<le> y \<Longrightarrow> (floor_log (h - l)) + x \<le> (h - l) * floor_log (h - l) + y"
+  and  hsub_aux10: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow> p * ( floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux11: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow>(h - (1+l)) * ( p * floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux12: "x \<le> y \<Longrightarrow> p>0 \<Longrightarrow>(h - l) * ( p * floor_log (h - l)) + x \<le> p * (h - l) * floor_log (h - l) + y"
+  and  hsub_aux_end: "x \<le> y \<Longrightarrow> q>0 \<Longrightarrow> q + x \<le> q * (h - l) * floor_log (h - l) + y"
   subgoal
     apply(rule add_mono)
     subgoal using assms by simp 
@@ -173,11 +173,11 @@ method hsub_solver uses assms  = (simp only: Suc_eq_plus1_left,
                     (simp_all, linarith?))
 
 lemma upperbound_heapsort_cost':
-  assumes "Discrete.log (h - l) \<ge> 1" "h-l \<ge> 1"
+  assumes "floor_log (h - l) \<ge> 1" "h-l \<ge> 1"
   shows 
   "timerefineA (heapsort_TR l h)  (cost ''slice_sort'' 1)
       \<le> timerefineA (Tia43)
-       (cost ''sort_c'' (enat ((h-l) * Discrete.log (h-l))))"
+       (cost ''sort_c'' (enat ((h-l) * floor_log (h-l))))"
   unfolding Tia43_def
     unfolding heapsort_TR_def  singleton_heap_context.sift_down3_cost_def heapsort_time_def
   unfolding pp_fun_upd pp_TId_absorbs_right 
@@ -243,16 +243,16 @@ lemma upperbound_heapsort_cost: (* i guess h-l must be \<ge> 2 *)
   shows 
   "(h-l)>1 \<Longrightarrow> timerefineA (heapsort_TR l h)  (cost ''slice_sort'' 1)
       \<le> timerefineA (Tia43)
-       (cost ''sort_c'' (enat ((h-l) * Discrete.log (h-l))))"
+       (cost ''sort_c'' (enat ((h-l) * floor_log (h-l))))"
   apply(rule upperbound_heapsort_cost')
   apply auto  
-  using Discrete.log.simps by auto  
+  using floor_log.simps by auto  
 
 paragraph \<open>Prepare correctness theorem\<close>
 
 lemma heapsort_correct'': 
   "\<lbrakk>(xs,xs')\<in>Id; (l,l')\<in>Id; (h,h')\<in>Id; lxs=(h'-l'); h'-l'>1\<rbrakk> \<Longrightarrow> heapsort2 xs l h \<le>
-      \<Down>Id (timerefine (Tia43) (slice_sort_specT (cost ''sort_c'' (enat ((\<lambda>n. n * Discrete.log n) lxs))) (\<^bold><) xs' l' h'))"
+      \<Down>Id (timerefine (Tia43) (slice_sort_specT (cost ''sort_c'' (enat ((\<lambda>n. n * floor_log n) lxs))) (\<^bold><) xs' l' h'))"
  apply(rule order.trans)
    apply(rule heapsort_correct') apply auto [3] 
   unfolding slice_sort_spec_def slice_sort_specT_def
@@ -277,7 +277,7 @@ subsubsection \<open>Refinement Lemma for introsort_aux4\<close>
 
 lemma introsort_aux4_refine:
     "introsort_aux4 xs l h d
-         \<le> \<Down>Id (timerefine (Tia43) ((introsort_aux3 (\<lambda>n. n * Discrete.log n) xs l h d)))"
+         \<le> \<Down>Id (timerefine (Tia43) ((introsort_aux3 (\<lambda>n. n * floor_log n) xs l h d)))"
   unfolding introsort_aux4_def introsort_aux3_def 
   supply conc_Id[simp del]
   supply [refine] = mop_call_refine
@@ -290,29 +290,29 @@ lemma introsort_aux4_refine:
   done
 
 lemma nlogn_mono:
-  "\<And>x y. x \<le> y \<Longrightarrow> x * Discrete.log x \<le> y * Discrete.log y"
+  "\<And>x y. x \<le> y \<Longrightarrow> x * floor_log x \<le> y * floor_log y"
   apply(rule mult_mono)
      apply simp
-    apply (rule log_mono[THEN monoD])
+    apply (rule floor_log_mono[THEN monoD])
   by simp_all
 
 lemma nlogn_sums: 
-  "a + b \<le> c \<Longrightarrow> a * Discrete.log a + b * Discrete.log b \<le> c * Discrete.log c"
+  "a + b \<le> c \<Longrightarrow> a * floor_log a + b * floor_log b \<le> c * floor_log c"
   apply(rule order.trans)
-   apply(rule add_mono[where b="a * Discrete.log c" and d="b * Discrete.log c"])
-  subgoal using log_mono[THEN monoD] by simp
-  subgoal using log_mono[THEN monoD] by simp
+   apply(rule add_mono[where b="a * floor_log c" and d="b * floor_log c"])
+  subgoal using floor_log_mono[THEN monoD] by simp
+  subgoal using floor_log_mono[THEN monoD] by simp
   apply(subst add_mult_distrib[symmetric])
   by simp
 
 lemma nlogn_superlinear: 
-  "a * Discrete.log a + b * Discrete.log b \<le> (a+b) * Discrete.log (a+b)"
+  "a * floor_log a + b * floor_log b \<le> (a+b) * floor_log (a+b)"
   apply(rule nlogn_sums) by simp
  
 thm introsort_aux3_correct 
 
 definition "E_isa4 d lxs = (pp (pp Tia43 (TId(''list_append'' := 0, ''list_length'' := cost ''sub'' 1)))
-             (TId(''slice_part_sorted'' := introsort_aux_cost (\<lambda>n. n * Discrete.log n) (lxs, d))))"
+             (TId(''slice_part_sorted'' := introsort_aux_cost (\<lambda>n. n * floor_log n) (lxs, d))))"
 
 
 lemma sp_E_isa4[simp]:
@@ -362,7 +362,7 @@ schematic_goal introsort_aux4_cost_for_slice_part_sorted: "E_isa4 d lxs ''slice_
 subsubsection \<open>Correctness Lemma for introsort_aux4d\<close>
 
 definition "E_isa4d lxs = (TId(''slice_part_sorted'' := log2_iter_cost lxs + cost ''call'' 1 
-                       + cost ''mul'' 1 + E_isa4 (Discrete.log lxs * 2) lxs ''slice_part_sorted''))"
+                       + cost ''mul'' 1 + E_isa4 (floor_log lxs * 2) lxs ''slice_part_sorted''))"
 
 
 
@@ -442,7 +442,7 @@ lemma sp_TR_is[simp]:
 
 
 lemma introsort4_refine:
-  "introsort4 xs l h \<le> \<Down>Id (timerefine (TR_is (Discrete.log (h-l)*2) (h-l)) (introsort3 xs l h))"
+  "introsort4 xs l h \<le> \<Down>Id (timerefine (TR_is (floor_log (h-l)*2) (h-l)) (introsort3 xs l h))"
   unfolding introsort4_def introsort3_def 
   supply conc_Id[simp del]
   apply (refine_rcg SPECc2_refine' SPECc2_refine bindT_refine_conc_time_my_inres MIf_refine
@@ -454,15 +454,15 @@ lemma introsort4_refine:
 end
 
 lemma introsort_depth_limit_in_bounds_aux: (* TODO: Move depth-computation into own (inline) function *)
-  assumes "n < max_snat N" "1<N" shows "Discrete.log (n) * 2 < max_snat N"
+  assumes "n < max_snat N" "1<N" shows "floor_log (n) * 2 < max_snat N"
 proof (cases "n=0")
   case True thus ?thesis using assms by auto
 next
   case [simp]: False  
-  have ?thesis if "Discrete.log (n) < max_snat (N-1)"
+  have ?thesis if "floor_log (n) < max_snat (N-1)"
     using that \<open>1<N\<close> unfolding max_snat_def
     by (metis nat_mult_power_less_eq pos2 semiring_normalization_rules(33))
-  moreover have "Discrete.log (n) < max_snat (N-1)"
+  moreover have "floor_log (n) < max_snat (N-1)"
     apply (rule discrete_log_ltI)
     using assms apply (auto simp: max_snat_def)
     by (smt Suc_diff_Suc leI le_less_trans n_less_equal_power_2 nat_power_less_imp_less
@@ -571,7 +571,7 @@ lemma introsort5_synth_side_condition: (* TODO: Move depth-computation into own 
   shows "xb * 2 < max_snat N"
 proof -
   from order_trans[OF mop_call_same_result[OF assms(2)] log2_iter_refine]
-  have xb: "xb = Discrete.log hml"
+  have xb: "xb = floor_log hml"
     unfolding  RETURNT_def
     by (auto split: if_splits simp: le_fun_def)
 
@@ -718,20 +718,20 @@ text \<open>We display the final fine-grained cost expression:\<close>
 thm introsort5_cost_def[no_vars]
 
 definition "introsort_cost3 s \<equiv> 
-(306 + (17 * s + 20 * (s * Discrete.log s))) *m lt_acost +
-(cost ''and'' (6 * (s * Discrete.log s)) +
- (cost ''mul'' (1 + 14 * (s * Discrete.log s)) +
-  (cost ''add'' (21 + (s + (Discrete.log s + 48 * (s * Discrete.log s)))) +
-   (cost ''udiv'' (1 + (Discrete.log s + 18 * (s * Discrete.log s))) +
-    (cost ''if'' (633 + (Discrete.log s + (20 * s + 40 * (s * Discrete.log s)))) +
-     (cost ''sub'' (596 + (35 * s + 44 * (s * Discrete.log s))) +
-      (cost ''load'' (629 + (34 * s + 54 * (s * Discrete.log s))) +
+(306 + (17 * s + 20 * (s * floor_log s))) *m lt_acost +
+(cost ''and'' (6 * (s * floor_log s)) +
+ (cost ''mul'' (1 + 14 * (s * floor_log s)) +
+  (cost ''add'' (21 + (s + (floor_log s + 48 * (s * floor_log s)))) +
+   (cost ''udiv'' (1 + (floor_log s + 18 * (s * floor_log s))) +
+    (cost ''if'' (633 + (floor_log s + (20 * s + 40 * (s * floor_log s)))) +
+     (cost ''sub'' (596 + (35 * s + 44 * (s * floor_log s))) +
+      (cost ''load'' (629 + (34 * s + 54 * (s * floor_log s))) +
        (cost ''icmp_sle'' 1 +
-        (cost ''call'' (343 + (Discrete.log s + (19 * s + 22 * (s * Discrete.log s)))) +
-         (cost ''store'' (612 + (34 * s + 54 * (s * Discrete.log s))) +
-          (cost ''icmp_eq'' (289 + (s + 2 * Discrete.log s * s)) +
-           (cost ''ofs_ptr'' (1241 + (68 * s + 108 * (s * Discrete.log s))) +
-            cost ''icmp_slt'' (20 + (Discrete.log s + (2 * s + 25 * (s * Discrete.log s))))))))))))))))
+        (cost ''call'' (343 + (floor_log s + (19 * s + 22 * (s * floor_log s)))) +
+         (cost ''store'' (612 + (34 * s + 54 * (s * floor_log s))) +
+          (cost ''icmp_eq'' (289 + (s + 2 * floor_log s * s)) +
+           (cost ''ofs_ptr'' (1241 + (68 * s + 108 * (s * floor_log s))) +
+            cost ''icmp_slt'' (20 + (floor_log s + (2 * s + 25 * (s * floor_log s))))))))))))))))
 "
 
  
@@ -813,8 +813,8 @@ lemma introsort3_allcost_is_projected_introsort_impl_cost:
 
 lemma projected_introsort_cost_simplified:
   "project_all (introsort_impl_cost n) = 
-    4387 + (5 * Discrete.log n + (214 * n + (435 * (n * Discrete.log n) 
-  + (306 + (17 * n + 20 * (n * Discrete.log n))) * Sum_any (the_acost lt_acost))))"  
+    4387 + (5 * floor_log n + (214 * n + (435 * (n * floor_log n) 
+  + (306 + (17 * n + 20 * (n * floor_log n))) * Sum_any (the_acost lt_acost))))"  
   unfolding Sum_any_calc by simp
   
 end 
@@ -824,9 +824,9 @@ text \<open>The cost of introsort expanded:\<close>
 thm introsort3_allcost_def[of lt_cost s]
 
 lemma introsort3_allcost_simplified:
-  "introsort3_allcost lt_cost s \<equiv> 4387 + (5 * Discrete.log s + (214 * s + (435 * (s * Discrete.log s) 
-  + (306 + (17 * s + 20 * (s * Discrete.log s))) * Sum_any (the_acost lt_cost))))"
-  (*"introsort3_allcost n = 4693 + 5 *  Discrete.log n + 231 * n + 455 * (n * Discrete.log n)"*)
+  "introsort3_allcost lt_cost s \<equiv> 4387 + (5 * floor_log s + (214 * s + (435 * (s * floor_log s) 
+  + (306 + (17 * s + 20 * (s * floor_log s))) * Sum_any (the_acost lt_cost))))"
+  (*"introsort3_allcost n = 4693 + 5 *  floor_log n + 231 * n + 455 * (n * floor_log n)"*)
   unfolding introsort3_allcost_def
   .
 

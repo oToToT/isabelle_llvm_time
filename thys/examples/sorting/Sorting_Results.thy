@@ -40,7 +40,7 @@ lemma "heapsort3_allcost (h-l) = project_all (heapsort_impl_cost l h)"
 
 end
 
-lemma "heapsort3_allcost n = 12 + 187 * n  + 82 * (n * Discrete.log n)"
+lemma "heapsort3_allcost n = 12 + 187 * n  + 82 * (n * floor_log n)"
   unfolding heapsort3_allcost_def by simp
   
 lemma "(\<lambda>x. real (heapsort3_allcost x)) \<in> \<Theta>(\<lambda>n. (real n)*(ln (real n)))"
@@ -52,7 +52,7 @@ subsection \<open>Introsort\<close>
 subsubsection \<open>For Nats\<close>
 
 (*
-lemma "introsort3_allcost n = 4693 + 5 *  Discrete.log n + 231 * n + 455 * (n * Discrete.log n)"
+lemma "introsort3_allcost n = 4693 + 5 *  floor_log n + 231 * n + 455 * (n * floor_log n)"
   by(fact introsort3_allcost_simplified)
 
   

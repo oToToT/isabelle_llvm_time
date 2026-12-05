@@ -2,7 +2,7 @@
   Partially inspired by Simon Foster's lens theory
 *)
 theory Lenses
-  imports Main "HOL-Library.Adhoc_Overloading"
+  imports Main
   keywords "define_lenses" :: thy_decl
 begin
 

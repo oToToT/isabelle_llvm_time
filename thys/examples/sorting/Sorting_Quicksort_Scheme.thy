@@ -354,7 +354,7 @@ abbreviation "TR_i_aux \<equiv> (TId(''list_append'':=0,''list_length'':=cost ''
 
 definition "introsort_aux3d th xs l h \<equiv>
   doN {
-    d \<leftarrow> SPECT [Discrete.log (h-l) * 2 \<mapsto> cost ''depth'' 1];
+    d \<leftarrow> SPECT [floor_log (h-l) * 2 \<mapsto> cost ''depth'' 1];
     introsort_aux3 th xs l h d
   }"
 

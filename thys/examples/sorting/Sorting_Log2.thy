@@ -30,27 +30,27 @@ definition log2_iter :: "nat \<Rightarrow> (nat,_) nrest"
    }) n\<^sub>0"
 
 abbreviation "log2_iter_body_cost n \<equiv> n *m (cost ''icmp_slt'' 1 + cost ''call'' 1 + cost ''if'' 1 + cost ''udiv'' 1 + cost ''add'' 1)"
-definition "log2_iter_cost n \<equiv> log2_iter_body_cost (enat (Discrete.log n + 1))"
+definition "log2_iter_cost n \<equiv> log2_iter_body_cost (enat (floor_log n + 1))"
 
 
 lemma minus_0_absorb_acost: "x - (0::(_,enat)acost) = x"
   apply(cases x)
   by(auto simp: minus_acost_alt zero_acost_def) 
 
-lemma log2_iter_refine_aux: "n\<ge>2 \<Longrightarrow> Suc (Discrete.log n - Suc 0) = Discrete.log n" 
-  using log_rec by auto  
+lemma log2_iter_refine_aux: "n\<ge>2 \<Longrightarrow> Suc (floor_log n - Suc 0) = floor_log n" 
+  using floor_log_rec by auto  
 
 
-definition "mop_log x = SPECT [Discrete.log x \<mapsto> cost ''log'' 1]"
+definition "mop_log x = SPECT [floor_log x \<mapsto> cost ''log'' 1]"
 
 lemma log2_iter_refine:
-  shows "log2_iter x \<le> SPECT [Discrete.log x \<mapsto> log2_iter_cost x]"
+  shows "log2_iter x \<le> SPECT [floor_log x \<mapsto> log2_iter_cost x]"
   unfolding log2_iter_def
         unfolding log2_iter_cost_def
   apply(cases "x>0")
   subgoal
     apply -
-    apply(induct rule: log_induct)
+    apply(induct rule: floor_log_induct)
     subgoal 
       apply(subst RECT'_unfold)
        apply refine_mono
@@ -79,7 +79,7 @@ lemma log2_iter_refine:
           apply(subst log2_iter_refine_aux) using prems(1) by auto
         subgoal apply(subst log2_iter_refine_aux) using prems(1)
           apply auto
-          by (metis leD less_2_cases_iff log_exp2_le nat_le_linear neq0_conv pow_mono_leq_imp_lt)
+          by (metis leD less_2_cases_iff floor_log_exp2_le nat_le_linear neq0_conv pow_mono_leq_imp_lt)
         done
       done
     done
@@ -97,7 +97,7 @@ lemma log2_iter_refine:
 
  
 lemma (in sort_impl_context) log2_iter_refine_TR_cmp_swap: 
- "(x,x')\<in>Id \<Longrightarrow> log2_iter x \<le> \<Down> nat_rel (timerefine TR_cmp_swap (SPECT [Discrete.log x' \<mapsto> log2_iter_cost x']))"
+ "(x,x')\<in>Id \<Longrightarrow> log2_iter x \<le> \<Down> nat_rel (timerefine TR_cmp_swap (SPECT [floor_log x' \<mapsto> log2_iter_cost x']))"
   apply(rule order.trans)
    apply(rule log2_iter_refine)
   unfolding log2_iter_cost_def
@@ -350,13 +350,13 @@ sepref_def word_log2_impl is
 
 export_llvm "word_log2_impl :: 64 word \<Rightarrow> _"
 *)
-subsubsection \<open>Connection with \<^const>\<open>Discrete.log\<close>\<close>
+subsubsection \<open>Connection with \<^const>\<open>floor_log\<close>\<close>
 
 lemma discrete_log_ltI: (* TODO: Check how precise this bound is! *)
   assumes "n\<noteq>0" "N\<noteq>0" "n<2^N"
-  shows "Discrete.log n < N"
+  shows "floor_log n < N"
   using assms
-  by (metis Discrete.log_le_iff leD linorder_neqE_nat log_exp log_exp2_le order_less_le zero_order(3))
+  by (metis floor_log_le_iff leD linorder_neqE_nat floor_log_power floor_log_exp2_le order_less_le zero_order(3))
 
 
 lemma unat_x_div_2_conv:
@@ -425,14 +425,14 @@ lemma word_log2_rec:
 
 lemma word_log2_is_discrete_log:
   fixes x :: "'a::len2 word"
-  shows "word_log2 x = Discrete.log (unat x)"
+  shows "word_log2 x = floor_log (unat x)"
   apply (cases "x=0")
   apply simp
   subgoal proof -
     assume "x \<noteq> 0"
     hence "unat x > 0" by (simp add: unat_gt_0)
     then show ?thesis
-    proof (induction "unat x" arbitrary: x rule: log_induct)
+    proof (induction "unat x" arbitrary: x rule: floor_log_induct)
       case one
       hence "x=1" using word_unat_Rep_inject1 by auto
       then show ?case 
@@ -442,11 +442,11 @@ lemma word_log2_is_discrete_log:
     next
       case double
       
-      from double.hyps(2) have "Discrete.log (unat x div 2) = word_log2 (x div 2)"
+      from double.hyps(2) have "floor_log (unat x div 2) = word_log2 (x div 2)"
         by (metis unat_x_div_2_conv)
       
       then show ?case  
-        apply (subst log_rec, simp add: \<open>2 \<le> unat x\<close>)
+        apply (subst floor_log_rec, simp add: \<open>2 \<le> unat x\<close>)
         apply simp
         apply (subst word_log2_rec)
         apply auto
@@ -456,11 +456,11 @@ lemma word_log2_is_discrete_log:
   qed
   done      
 
-lemma word_log2_refine_unat: "(word_log2, Discrete.log) \<in> unat_rel' TYPE('a::len2) \<rightarrow> nat_rel"
+lemma word_log2_refine_unat: "(word_log2, floor_log) \<in> unat_rel' TYPE('a::len2) \<rightarrow> nat_rel"
   using word_log2_is_discrete_log
   by (fastforce simp: unat_rel_def unat.rel_def in_br_conv)
   
-lemma word_log2_refine_snat: "(word_log2, Discrete.log) \<in> snat_rel' TYPE('a::len2) \<rightarrow> nat_rel"
+lemma word_log2_refine_snat: "(word_log2, floor_log) \<in> snat_rel' TYPE('a::len2) \<rightarrow> nat_rel"
   using word_log2_is_discrete_log
   by (fastforce simp: snat_rel_def snat.rel_def in_br_conv snat_eq_unat)
 

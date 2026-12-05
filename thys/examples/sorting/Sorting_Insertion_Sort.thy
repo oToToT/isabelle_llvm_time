@@ -1264,7 +1264,7 @@ lemma "(\<lambda>x. real (Sum_any (the_acost (in_sort_time x))) ) \<in> \<Theta>
   unfolding Sum_any_calc
   by auto2
 
-lemma "\<And>x. x\<ge>c1 \<Longrightarrow> Sum_any (the_acost (in_sort_time x)) \<le> c2 * (x*Discrete.log x + LENGTH('v::len))
+lemma "\<And>x. x\<ge>c1 \<Longrightarrow> Sum_any (the_acost (in_sort_time x)) \<le> c2 * (x*floor_log x + LENGTH('v::len))
       \<and> c1 \<le> 2^30 \<and> c2 \<le> 2^30"
   oops
 

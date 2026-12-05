@@ -2,7 +2,7 @@
 \<^marker>\<open>contributor "Maximilian P. L. Haslbeck"\<close>
 section \<open>Additional Basic Theorems for Verifying Sorting Algorithms\<close>
 theory Sorting_Misc
-imports "../../sepref/Sepref" "../../sepref/Hnr_Primitives_Experiment" "HOL-Library.Discrete"
+imports "../../sepref/Sepref" "../../sepref/Hnr_Primitives_Experiment" "HOL-Library.Discrete_Functions"
 begin
 hide_const (open) pi Word.slice
 

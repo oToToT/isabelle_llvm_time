@@ -1414,91 +1414,91 @@ lemma lift_acost_leq_conv: "lift_acost x \<le> lift_acost y \<longleftrightarrow
 
 
 
-lemma log_aux: "Discrete.log (Suc (2*(Suc x))) = Discrete.log (2*(Suc x))" 
-  by (metis dvd_triv_left even_Suc_div_two le_Suc_eq le_add1 log_rec mult_Suc_right)  
+lemma log_aux: "floor_log (Suc (2*(Suc x))) = floor_log (2*(Suc x))" 
+  by (metis dvd_triv_left even_Suc_div_two le_Suc_eq le_add1 floor_log_rec mult_Suc_right)  
 
 lemma sift_down3_refine_time_aux1':
   assumes "Suc (Suc (i' * 2)) \<le> s "
-  shows "Suc (Discrete.log (s) - Discrete.log (Suc (Suc ( (i' * 2)))))
-     = Discrete.log (s) - Discrete.log (Suc i')"
+  shows "Suc (floor_log (s) - floor_log (Suc (Suc ( (i' * 2)))))
+     = floor_log (s) - floor_log (Suc i')"
 proof -
-  have ***: "Discrete.log (Suc (Suc (i' * 2))) 
-        = Suc (Discrete.log (Suc i'))"
-    by (metis One_nat_def add_Suc log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
+  have ***: "floor_log (Suc (Suc (i' * 2))) 
+        = Suc (floor_log (Suc i'))"
+    by (metis One_nat_def add_Suc floor_log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
 
   have **: "Suc i' < s" 
     using assms by auto
   then have "Suc i' \<le> s" by auto
-  then have **: "Discrete.log (Suc i') \<le> Discrete.log s"
-    by(rule log_mono[THEN monoD]) 
+  then have **: "floor_log (Suc i') \<le> floor_log s"
+    by(rule floor_log_mono[THEN monoD]) 
 
-  from log_mono[THEN monoD, OF assms]
-  have **: "Suc (Discrete.log (Suc i')) \<le> Discrete.log s"
+  from floor_log_mono[THEN monoD, OF assms]
+  have **: "Suc (floor_log (Suc i')) \<le> floor_log s"
     unfolding *** by simp
 
-  have "Suc (Discrete.log (s) - Discrete.log (Suc (Suc ( (i' * 2)))))
-      = Suc (Discrete.log (s) - Suc (Discrete.log (Suc i')))"
+  have "Suc (floor_log (s) - floor_log (Suc (Suc ( (i' * 2)))))
+      = Suc (floor_log (s) - Suc (floor_log (Suc i')))"
     unfolding *** by simp
-  also have "...   =  (Discrete.log (s) -  (Discrete.log (Suc i')))"
+  also have "...   =  (floor_log (s) -  (floor_log (Suc i')))"
     using ** by auto 
   finally show ?thesis by simp
 qed
 
 lemma sift_down3_refine_time_aux1:
   assumes \<open>Suc (Suc (l + i' * 2)) < h\<close>
-  shows "Suc (Discrete.log (h-l) - Discrete.log (Suc (Suc ( (i' * 2)))))
-     = Discrete.log (h-l) - Discrete.log (Suc i')"
+  shows "Suc (floor_log (h-l) - floor_log (Suc (Suc ( (i' * 2)))))
+     = floor_log (h-l) - floor_log (Suc i')"
   apply(rule sift_down3_refine_time_aux1')
   using assms by auto
 
 lemma sift_down3_refine_time_aux2':
   assumes "Suc (Suc (i' * 2)) \<le> s "
-  shows "Suc (Discrete.log (s) - Discrete.log (Suc (Suc (Suc (i' * 2)))))
-     = Discrete.log (s) - Discrete.log (Suc i')"
+  shows "Suc (floor_log (s) - floor_log (Suc (Suc (Suc (i' * 2)))))
+     = floor_log (s) - floor_log (Suc i')"
 proof -
-  have ***: "Discrete.log (Suc (Suc (i' * 2))) 
-        = Suc (Discrete.log (Suc i'))"
-    by (metis One_nat_def add_Suc log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
+  have ***: "floor_log (Suc (Suc (i' * 2))) 
+        = Suc (floor_log (Suc i'))"
+    by (metis One_nat_def add_Suc floor_log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
 
-  have *: "Discrete.log (Suc (Suc (Suc (i' * 2)))) 
-        = Suc (Discrete.log (Suc i'))"
-    apply(subst log_twice[symmetric]) apply simp
+  have *: "floor_log (Suc (Suc (Suc (i' * 2)))) 
+        = Suc (floor_log (Suc i'))"
+    apply(subst floor_log_twice[symmetric]) apply simp
     apply(subst log_aux[symmetric]) by (simp add: mult.commute)
      
-     (* by (metis One_nat_def add_Suc log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
+     (* by (metis One_nat_def add_Suc floor_log_twice mult.commute mult_Suc_right nat.simps(3) numeral_2_eq_2 plus_1_eq_Suc)
  *)
   have **: "Suc i' < s" 
     using assms by auto
   then have "Suc i' \<le> s" by auto
-  then have **: "Discrete.log (Suc i') \<le> Discrete.log s"
-    by(rule log_mono[THEN monoD]) 
+  then have **: "floor_log (Suc i') \<le> floor_log s"
+    by(rule floor_log_mono[THEN monoD]) 
 
-  from log_mono[THEN monoD, OF assms]
-  have **: "Suc (Discrete.log (Suc i')) \<le> Discrete.log s"
+  from floor_log_mono[THEN monoD, OF assms]
+  have **: "Suc (floor_log (Suc i')) \<le> floor_log s"
     unfolding *** by simp
 
-  have "Suc (Discrete.log (s) - Discrete.log (Suc (Suc (Suc (i' * 2)))))
-      = Suc (Discrete.log (s) - Suc (Discrete.log (Suc i')))"
+  have "Suc (floor_log (s) - floor_log (Suc (Suc (Suc (i' * 2)))))
+      = Suc (floor_log (s) - Suc (floor_log (Suc i')))"
     unfolding * by simp
-  also have "...   =  (Discrete.log (s) -  (Discrete.log (Suc i')))"
+  also have "...   =  (floor_log (s) -  (floor_log (Suc i')))"
     using ** by auto 
   finally show ?thesis by simp
 qed
 
 lemma sift_down3_refine_time_aux2:
   assumes \<open>l + (i' * 2 + 2) \<le> h\<close>
-  shows "Suc (Discrete.log (h-l) - Discrete.log (Suc (Suc (Suc (i' * 2)))))
-     = Discrete.log (h-l) - Discrete.log (Suc i')"
+  shows "Suc (floor_log (h-l) - floor_log (Suc (Suc (Suc (i' * 2)))))
+     = floor_log (h-l) - floor_log (Suc i')"
   apply(rule sift_down3_refine_time_aux2')
   using assms by auto
 
 
-lemma sift_down3_refine_time: "sift_down3 i (xs:: 'a list) \<le>\<^sub>n (SPEC (\<lambda>_. True) (%_. sift_down3_cost (Discrete.log (h-l))))"
+lemma sift_down3_refine_time: "sift_down3 i (xs:: 'a list) \<le>\<^sub>n (SPEC (\<lambda>_. True) (%_. sift_down3_cost (floor_log (h-l))))"
   unfolding sift_down3_def SPEC_def
     apply(rule gwpn_specifies_I)
 
 
-  apply(subst monadic_WHILEIET_def[symmetric, where E="\<lambda>(_,i,ctd). E_sd3_l (Discrete.log (h-l) - Discrete.log (Suc i)) ctd"])
+  apply(subst monadic_WHILEIET_def[symmetric, where E="\<lambda>(_,i,ctd). E_sd3_l (floor_log (h-l) - floor_log (Suc i)) ctd"])
                          
   unfolding Let_def mop_to_eo_conv_def mop_geth3_def mop_eo_extract_def
   unfolding mop_has_rchild3_def mop_lchild3_def mop_rchild3_def 
@@ -1535,7 +1535,7 @@ lemma sift_down3_refine_time: "sift_down3 i (xs:: 'a list) \<le>\<^sub>n (SPEC (
         
         apply(subst lift_acost_diff_to_the_right) 
         subgoal apply(rule E_sd3_l_dontknow_mono[unfolded lift_acost_leq_conv]) apply(rule diff_le_mono2)
-            apply(rule log_mono[THEN monoD]) using p1(5) by simp
+            apply(rule floor_log_mono[THEN monoD]) using p1(5) by simp
         subgoal premises prems
           apply(simp only: add.commute add.left_commute)
           apply(simp add: add.assoc)
@@ -1564,7 +1564,7 @@ lemma sift_down3_refine_time: "sift_down3 i (xs:: 'a list) \<le>\<^sub>n (SPEC (
         apply safe  
                     apply (auto simp only: one_enat_def numeral_eq_enat plus_enat_simps zero_enat_def lift_ord)
         apply auto
-         apply(all \<open>intro log_mono[THEN monoD] diff_le_mono2 add_mono; auto\<close>)
+         apply(all \<open>intro floor_log_mono[THEN monoD] diff_le_mono2 add_mono; auto\<close>)
         done
       done
       subgoal premises prems (* diff pays *)
@@ -1610,7 +1610,7 @@ lemma sift_down3_refine_time: "sift_down3 i (xs:: 'a list) \<le>\<^sub>n (SPEC (
         apply(simp add: the_acost_propagate  acostC_the_acost_cost add.assoc costmult_add_distrib costmult_cost)
           apply sc_solve apply safe apply (auto simp: numeral_eq_enat one_enat_def)
            
-         apply(all \<open>intro log_mono[THEN monoD] diff_le_mono2 add_mono; auto\<close>)
+         apply(all \<open>intro floor_log_mono[THEN monoD] diff_le_mono2 add_mono; auto\<close>)
           done
         done
       subgoal (* diff pays *)
@@ -1656,7 +1656,7 @@ subsubsection \<open>Bottom Up - Correctness and Timing\<close>
 
 lemma sift_down_btu_correct':
   assumes "heapify_btu_invar xs\<^sub>0 l' xs" "l<l'"
-  shows "sift_down3 (l'-Suc 0) xs \<le> SPEC (\<lambda>xs'. heapify_btu_invar xs\<^sub>0 (l'-Suc 0) xs') (%_. sift_down3_cost (Discrete.log (h-l)))"
+  shows "sift_down3 (l'-Suc 0) xs \<le> SPEC (\<lambda>xs'. heapify_btu_invar xs\<^sub>0 (l'-Suc 0) xs') (%_. sift_down3_cost (floor_log (h-l)))"
   apply(rule separate_correct_and_time)
   subgoal 
     apply(rule order.trans) 
@@ -1682,7 +1682,7 @@ definition sift_down_restore
 
 
 
-definition Rsd where "Rsd i = TId(''sift_down'':=sift_down3_cost (Discrete.log i))"
+definition Rsd where "Rsd i = TId(''sift_down'':=sift_down3_cost (floor_log i))"
 
 lemma sift_down3_refines_heapify_btu_step:
     shows "sift_down3  l' xs \<le> \<Down>Id( timerefine (Rsd (h-l)) (heapify_btu_step l' xs\<^sub>0 xs))"
@@ -1703,7 +1703,7 @@ subsubsection \<open>Restore - Correctness and Timing\<close>
 
 lemma sift_down_restore_correct':
   assumes "l < h" "sift_down_invar xs\<^sub>0 l xs"
-  shows "sift_down3 l xs \<le> SPEC (\<lambda>xs'. slice_eq_mset l h xs' xs\<^sub>0 \<and> is_heap xs') (%_. sift_down3_cost (Discrete.log (h-l)))"
+  shows "sift_down3 l xs \<le> SPEC (\<lambda>xs'. slice_eq_mset l h xs' xs\<^sub>0 \<and> is_heap xs') (%_. sift_down3_cost (floor_log (h-l)))"
   apply(rule separate_correct_and_time)
   subgoal 
     apply(rule order.trans) 
@@ -2204,8 +2204,8 @@ proof -
             apply simp
             apply (clarsimp simp add: the_acost_costs_distrib costmult_add_distrib costmult_cost the_acost_cost_mult acostC_the_acost_cost)
             apply(simp add: the_acost_propagate  acostC_the_acost_cost add.assoc)
-            apply sc_solve_debug apply safe using \<open>h' \<le> h\<^sub>0\<close>  apply (all \<open>(auto intro: log_mono[THEN monoD] simp: sc_solve_debug_def numeral_eq_enat one_enat_def;fail)?\<close>)
-            apply (auto intro: log_mono[THEN monoD] intro!: add_mono simp: sc_solve_debug_def numeral_eq_enat one_enat_def)
+            apply sc_solve_debug apply safe using \<open>h' \<le> h\<^sub>0\<close>  apply (all \<open>(auto intro: floor_log_mono[THEN monoD] simp: sc_solve_debug_def numeral_eq_enat one_enat_def;fail)?\<close>)
+            apply (auto intro: floor_log_mono[THEN monoD] intro!: add_mono simp: sc_solve_debug_def numeral_eq_enat one_enat_def)
             done
           done
       qed
@@ -2240,7 +2240,7 @@ subsubsection \<open>Complexity Bound for Heapsort\<close>
 text \<open>Heap sort is in O(n log n)\<close>
 
 lemma "Sum_any (the_acost (timerefineA (heapsort_TR l h) (cost ''slice_sort'' 1))) = 
-      enat (73 * (h - Suc l) + 75 * (h - l) + 12 + 29 * (Discrete.log (h - l) * (h - Suc l)) + 29 * ((h - l) * Discrete.log (h - l))) "
+      enat (73 * (h - Suc l) + 75 * (h - l) + 12 + 29 * (floor_log (h - l) * (h - Suc l)) + 29 * ((h - l) * floor_log (h - l))) "
   unfolding heapsort_TR_def  singleton_heap_context.sift_down3_cost_def heapsort_time_def
   unfolding pp_fun_upd pp_TId_absorbs_right 
   apply(auto simp add: timerefineA_propagate)
@@ -2783,7 +2783,7 @@ text \<open>estimate "h-(l+1)" with "h-l"\<close>
 schematic_goal aprox: "heapsort3_acost' l h \<le> ?x"
   unfolding heapsort3_acost'_def
   (* TODO: This is an excellent example for setoid rewriting! *)
-  supply mono_rls = cost_mono add_mono enat_mono  mult_le_mono log_mono[THEN monoD] Suc_le_monoI costmult_le_monoI
+  supply mono_rls = cost_mono add_mono enat_mono  mult_le_mono floor_log_mono[THEN monoD] Suc_le_monoI costmult_le_monoI
   supply refl_rules = order_refl
   apply (rule order_trans)
   apply (repeat_all_new \<open>determ \<open>rule approx_aux mono_rls\<close>\<close>; rule refl_rules)
@@ -2894,8 +2894,8 @@ lemma heapsort3_allcost'_simplified:
     12 
     + 181 * (h - l)  
     + 6 * (h - l) * Sum_any (the_acost lt_acost)
-    + 78 * (h - l) * Discrete.log (h - l)
-    + 4 * (h - l) * Sum_any (the_acost lt_acost) * (Discrete.log (h - l))
+    + 78 * (h - l) * floor_log (h - l)
+    + 4 * (h - l) * Sum_any (the_acost lt_acost) * (floor_log (h - l))
     "
   unfolding heapsort3_allcost'_def
   apply (simp add: algebra_simps del: algebra_simps(19,20) )
@@ -2903,17 +2903,17 @@ lemma heapsort3_allcost'_simplified:
 
 (*
 lemma heapsort3_allcost'_simplified:
-  "heapsort3_allcost' lt_acost l h = 12 + 187 * (h - l)  + 82 * (h - l) * Discrete.log (h - l)"
+  "heapsort3_allcost' lt_acost l h = 12 + 187 * (h - l)  + 82 * (h - l) * floor_log (h - l)"
   unfolding heapsort3_allcost'_def
   apply (simp add: algebra_simps del: algebra_simps(19,20) )
   done
 *)  
 
-definition "heapsort3_allcost n = 12 + 187 * n  + 82 * (n * Discrete.log n)"
+definition "heapsort3_allcost n = 12 + 187 * n  + 82 * (n * floor_log n)"
 
 
 lemma heapsort3_allcost_simplified:
-  "heapsort3_allcost n = 12 + 187 * n  + 82 * n * Discrete.log n"
+  "heapsort3_allcost n = 12 + 187 * n  + 82 * n * floor_log n"
   unfolding heapsort3_allcost_def
   by simp
 

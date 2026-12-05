@@ -106,7 +106,7 @@ lemmas llvm_num_const_simps[llvm_inline] =
   pred_numeral_simps
   Num.pow.simps power_numeral power_0 monoid_mult_class.power_one_right
 
-  word_of_int_numeral word_of_int_neg_numeral word_of_int_0 word_of_int_1  
+  word_of_int_numeral of_int_neg_numeral word_of_int_0 word_of_int_1  
 
 (* normalize word numerals to be positive and within range. *)    
 declaration \<open>fn _ => Named_Simpsets.map_ctxt @{named_simpset llvm_inline} (fn ctxt => 
