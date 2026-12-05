@@ -198,7 +198,6 @@ begin
         type T = term Item_Net.T
         val empty = Item_Net.init (op aconv) single
         val merge = Item_Net.merge
-        val extend = I
       )    
   
       val add_const_decl = Consts.map o Item_Net.update

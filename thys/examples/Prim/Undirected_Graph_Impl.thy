@@ -117,7 +117,7 @@ lemma wu1_edges_aux2: "wu1_invar g \<Longrightarrow> edges (wu1_\<alpha>g g) = w
   
 lemma wu1_\<alpha>E_ins_aux:
   assumes "wu1_invar g" "(u,v)\<notin>edges (wu1_\<alpha>g g)" "u\<noteq>v"
-  shows "wu1_\<alpha>E (g(u := g u(v \<mapsto> w), v := g v(u \<mapsto> w))) = {(u,v),(v,u)} \<union> wu1_\<alpha>E g"  
+  shows "wu1_\<alpha>E (g(u := (g u)(v \<mapsto> w), v := (g v)(u \<mapsto> w))) = {(u,v),(v,u)} \<union> wu1_\<alpha>E g"  
   using assms
   unfolding wu1_\<alpha>g_def
   apply (simp add: wu1_edges_aux)
