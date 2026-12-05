@@ -181,7 +181,7 @@ method_setup pull_mods = \<open>Scan.succeed (fn ctxt =>  SIMPLE_METHOD' (
 
 method_setup pull_push_mods = \<open>Scan.succeed (fn ctxt => SIMPLE_METHOD' (
   CONVERSION (Conv.top_conv (K (Conv.try_conv (Conv.rewrs_conv @{thms pull_mods}))) ctxt)
-  THEN' (full_simp_tac (put_simpset HOL_basic_ss ctxt addsimps @{thms mod_mod_trivial push_mods}))
+  THEN' (full_simp_tac (put_simpset HOL_basic_ss ctxt |> Simplifier.add_simps @{thms mod_mod_trivial push_mods}))
 ))\<close> \<open>Pull in, then push out modulos\<close>
 
 

@@ -451,11 +451,11 @@ section \<open>LLVM Operations\<close>
         fun normalize_eq @{mpat "?a = ?b"} = let val b = normalize b in @{mk_term "?a = ?b"} end
           | normalize_eq t = raise TERM ("normalize_eq", [t])
       
-        fun norm_tac ctxt = ALLGOALS (simp_tac (put_simpset HOL_ss ctxt addsimps @{thms bind_laws}))
+        fun norm_tac ctxt = ALLGOALS (simp_tac (put_simpset HOL_ss ctxt |> Simplifier.add_simps @{thms bind_laws}))
     
       in
         thm 
-        |> (simplify (put_simpset HOL_ss ctxt addsimps @{thms bind_laws atomize_eq}))
+        |> (simplify (put_simpset HOL_ss ctxt |> Simplifier.add_simps @{thms bind_laws atomize_eq}))
         |> (Conv.fconv_rule (HOLogic.Trueprop_conv (Refine_Util.f_tac_conv ctxt normalize_eq (norm_tac ctxt))))
       end
       
@@ -531,12 +531,12 @@ section \<open>LLVM Operations\<close>
       fun normalize_eq @{mpat "?a = ?b"} = let val b = normalize b in @{mk_term "?a = ?b"} end
         | normalize_eq t = raise TERM ("normalize_eq", [t])
     
-      fun norm_tac ctxt = ALLGOALS (simp_tac (put_simpset HOL_ss ctxt addsimps @{thms bind_laws}))
+      fun norm_tac ctxt = ALLGOALS (simp_tac (put_simpset HOL_ss ctxt |> Simplifier.add_simps @{thms bind_laws}))
         
       val ctxt = @{context} 
     in
       @{thms exp.code}
-      |> map (simplify (put_simpset HOL_ss ctxt addsimps @{thms bind_laws atomize_eq}))
+      |> map (simplify (put_simpset HOL_ss ctxt |> Simplifier.add_simps @{thms bind_laws atomize_eq}))
       |> map (Conv.fconv_rule (HOLogic.Trueprop_conv (Refine_Util.f_tac_conv ctxt normalize_eq (norm_tac ctxt))))
       
     end

@@ -763,7 +763,7 @@ begin
 
           val (def_term,_) = yield_singleton (Variable.importT_terms) def_term lthy
 
-          val ((lens_t,(_,def_thm)),lthy) = Specification.definition
+          val ((lens_t,(_,def_thm)),lthy) = Specification.definition {verbose=false}
             (SOME (lname,NONE,Mixfix.NoSyn)) [] [] ((Binding.empty,[]),def_term) lthy;
 
 
@@ -774,9 +774,9 @@ begin
           fun prove ctxt = let
             val ctxt = put_simpset HOL_ss ctxt
             val ctxt = ctxt
-              addsimps @{thms hlens.is_lens LENS_downstage theMO_return domMO_return domMO_None}
-              addsimps #injects cs
-              addsimps #distincts cs
+              |> Simplifier.add_simps @{thms hlens.is_lens LENS_downstage theMO_return domMO_return domMO_None}
+              |> Simplifier.add_simps (#injects cs)
+              |> Simplifier.add_simps (#distincts cs)
             val ctxt = Splitter.add_split (#split cs) ctxt
             val ctxt = Splitter.add_split (#split_asm cs) ctxt
           in
@@ -800,9 +800,9 @@ begin
           fun p_simp_tac ctxt = let
             val disc_thms = if has_proper_disc then nth (#disc_thmss cs) i else []
           in
-            asm_simp_tac (put_simpset HOL_ss ctxt addsimps @{thms
+            asm_simp_tac (put_simpset HOL_ss ctxt |> Simplifier.add_simps (@{thms
                 LENS_downstage option.sel option.simps the_None_undefined             
-              } @ [def_thm] @ #case_thms cs @ disc_thms @ #sel_defs cs
+              } @ [def_thm] @ #case_thms cs @ disc_thms @ #sel_defs cs)
             )
           end
 
@@ -919,8 +919,8 @@ begin
               
             
             fun p_simp_tac ctxt = auto_tac (put_simpset HOL_ss ctxt 
-              addsimps #def_thm li1 :: #def_thm li2 :: #distincts cs @ #injects cs 
-                      @ @{thms LENS_downstage option.sel option.simps }
+              |> Simplifier.add_simps (#def_thm li1 :: #def_thm li2 :: #distincts cs @ #injects cs 
+                      @ @{thms LENS_downstage option.sel option.simps })
               |> Splitter.add_split (#split cs)
               |> Splitter.add_split (#split_asm cs))
 

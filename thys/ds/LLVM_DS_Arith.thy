@@ -110,7 +110,7 @@ lemmas llvm_num_const_simps[llvm_inline] =
 
 (* normalize word numerals to be positive and within range. *)    
 declaration \<open>fn _ => Named_Simpsets.map_ctxt @{named_simpset llvm_inline} (fn ctxt => 
-  ctxt addsimprocs [@{simproc unsigned_norm},@{simproc unsigned_norm_neg0},@{simproc unsigned_norm_neg1}])\<close>
+  ctxt |> fold Simplifier.add_proc [@{simproc unsigned_norm},@{simproc unsigned_norm_neg0},@{simproc unsigned_norm_neg1}])\<close>
 lemmas [llvm_inline] = minus_one_norm_num of_nat_numeral
 (* Since Isabelle2025-1, Word_Lib's unsigned_norm_neg simprocs may stop at
    e.g. word_of_int (take_bit 63 (- numeral (Num.inc num.One)) * 2 + 1)
