@@ -681,7 +681,7 @@ proof
     fix x assume x: "x\<ge>?n"
     with Om have "norm (g x) \<le> (1/c) * norm (f x)" by auto
     also have "\<dots> \<le> (1/c) * norm (real (nat \<lceil>f x\<rceil>))" apply(rule mult_left_mono) using c x fpos apply auto
-      by (simp add: real_nat_ceiling_ge)  
+      by (meson abs_ge_self le_of_int_ceiling order_trans)
     finally show "norm (g x) \<le> (1/c) * norm (real (nat \<lceil>f x\<rceil>))" .
   qed
 qed

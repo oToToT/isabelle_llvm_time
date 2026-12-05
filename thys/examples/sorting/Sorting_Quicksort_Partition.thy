@@ -431,7 +431,7 @@ lemma qs_partition_correct:
     subgoal by linarith
     subgoal by (metis atLeastLessThan_iff linwo swap_indep swap_nth1 weak_ordering.unfold_lt_to_le)
     done
-  subgoal by (metis atLeastLessThan_iff discrete less_not_refl linwo swap_indep swap_nth2 weak_ordering.wo_less_le_trans)
+  subgoal by (metis atLeastLessThan_iff less_iff_succ_less_eq less_not_refl linwo swap_indep swap_nth2 weak_ordering.wo_less_le_trans)
   subgoal apply safe
     subgoal by linarith
     subgoal by (simp add: slice_eq_mset_eq_length) 
