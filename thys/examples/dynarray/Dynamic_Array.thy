@@ -945,7 +945,7 @@ lemma  dyn_list_push_spec_refines:
         dyn_list_double_spec_def SPEC_REST_emb'_conv
   apply(refine_vcg \<open>-\<close>)
   using a 
-  subgoal apply auto
+  subgoal apply (auto simp del: take_update)
     unfolding \<Phi>_push_def apply (simp add: lift_acost_propagate[symmetric] lift_acost_minus)
     apply(subst (4) add.commute)
     apply(subst add.assoc)
@@ -957,7 +957,7 @@ lemma  dyn_list_push_spec_refines:
     unfolding push_overhead_cost_def  apply(simp add: norm_cost) apply(sc_solve) by (simp add: one_enat_def)
          apply auto[1]
         apply auto [1]
-  subgoal apply simp (* can't see why auto would loop here *)
+  subgoal supply take_update[simp del] apply simp (* can't see why auto would loop here *)
     unfolding \<Phi>_push_def apply (simp add: lift_acost_propagate[symmetric] lift_acost_minus add.assoc)
     apply(subst (5) add.commute)
     apply(subst add.assoc)

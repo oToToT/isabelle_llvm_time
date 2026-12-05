@@ -112,6 +112,19 @@ lemmas llvm_num_const_simps[llvm_inline] =
 declaration \<open>fn _ => Named_Simpsets.map_ctxt @{named_simpset llvm_inline} (fn ctxt => 
   ctxt addsimprocs [@{simproc unsigned_norm},@{simproc unsigned_norm_neg0},@{simproc unsigned_norm_neg1}])\<close>
 lemmas [llvm_inline] = minus_one_norm_num of_nat_numeral
+(* Since Isabelle2025-1, Word_Lib's unsigned_norm_neg simprocs may stop at
+   e.g. word_of_int (take_bit 63 (- numeral (Num.inc num.One)) * 2 + 1)
+   for odd negative numerals, or at word_of_int (take_bit 1 3) for 1-bit words.
+   These rules finish the evaluation. *)
+lemma take_bit_1_numeral_int:
+  "take_bit 1 (numeral (Num.Bit0 k) :: int) = 0"
+  "take_bit 1 (numeral (Num.Bit1 k) :: int) = 1"
+  by (simp_all add: take_bit_eq_mod)
+
+lemmas [llvm_inline] = Num.inc.simps uminus_numeral_One word_of_int_neg_1 take_bit_0
+  take_bit_1_numeral_int take_bit_of_1
+  take_bit_numeral_bit0 take_bit_numeral_bit1
+  take_bit_numeral_minus_bit0 take_bit_numeral_minus_bit1 take_bit_numeral_minus_1_eq
 lemmas [llvm_inline] = len_of_numeral_defs  \<comment> \<open>Computation of LENGTH(_)\<close>
   
   
